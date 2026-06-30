@@ -1,0 +1,70 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Calculadora
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/historial">
+        <ion-icon name="time-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="calculator-container">
+    <div class="display">
+      <div class="error-message" *ngIf="error">{{ error }}</div>
+      <div class="expression">{{ expression || '0' }}</div>
+    </div>
+
+    <ion-grid>
+      <!-- Scientific Functions -->
+      <ion-row>
+        <ion-col><ion-button expand="block" color="tertiary" (click)="append('sqrt(')">√</ion-button></ion-col>
+        <ion-col><ion-button expand="block" color="tertiary" (click)="append('^')">^</ion-button></ion-col>
+        <ion-col><ion-button expand="block" color="tertiary" (click)="append('log(')">log</ion-button></ion-col>
+        <ion-col><ion-button expand="block" color="tertiary" (click)="append('(')">(</ion-button></ion-col>
+        <ion-col><ion-button expand="block" color="tertiary" (click)="append(')')">)</ion-button></ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col><ion-button expand="block" color="tertiary" (click)="append('sin(')">sin</ion-button></ion-col>
+        <ion-col><ion-button expand="block" color="tertiary" (click)="append('cos(')">cos</ion-button></ion-col>
+        <ion-col><ion-button expand="block" color="tertiary" (click)="append('tan(')">tan</ion-button></ion-col>
+        <ion-col><ion-button expand="block" color="tertiary" (click)="append('asin(')">asin</ion-button></ion-col>
+        <ion-col><ion-button expand="block" color="tertiary" (click)="append('acos(')">acos</ion-button></ion-col>
+      </ion-row>
+
+      <!-- Main Keypad -->
+      <ion-row>
+        <ion-col><ion-button expand="block" color="danger" (click)="clear()">C</ion-button></ion-col>
+        <ion-col><ion-button expand="block" color="warning" (click)="deleteLast()">CE</ion-button></ion-col>
+        <ion-col><ion-button expand="block" color="secondary" (click)="append('%')">%</ion-button></ion-col>
+        <ion-col><ion-button expand="block" color="secondary" (click)="append('/')">÷</ion-button></ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col><ion-button expand="block" color="light" (click)="append('7')">7</ion-button></ion-col>
+        <ion-col><ion-button expand="block" color="light" (click)="append('8')">8</ion-button></ion-col>
+        <ion-col><ion-button expand="block" color="light" (click)="append('9')">9</ion-button></ion-col>
+        <ion-col><ion-button expand="block" color="secondary" (click)="append('*')">×</ion-button></ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col><ion-button expand="block" color="light" (click)="append('4')">4</ion-button></ion-col>
+        <ion-col><ion-button expand="block" color="light" (click)="append('5')">5</ion-button></ion-col>
+        <ion-col><ion-button expand="block" color="light" (click)="append('6')">6</ion-button></ion-col>
+        <ion-col><ion-button expand="block" color="secondary" (click)="append('-')">-</ion-button></ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col><ion-button expand="block" color="light" (click)="append('1')">1</ion-button></ion-col>
+        <ion-col><ion-button expand="block" color="light" (click)="append('2')">2</ion-button></ion-col>
+        <ion-col><ion-button expand="block" color="light" (click)="append('3')">3</ion-button></ion-col>
+        <ion-col><ion-button expand="block" color="secondary" (click)="append('+')">+</ion-button></ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col size="6"><ion-button expand="block" color="light" (click)="append('0')">0</ion-button></ion-col>
+        <ion-col><ion-button expand="block" color="light" (click)="append('.')">.</ion-button></ion-col>
+        <ion-col><ion-button expand="block" color="success" (click)="calculate()">=</ion-button></ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+</ion-content>

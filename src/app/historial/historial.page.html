@@ -1,0 +1,32 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Historial</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="danger" (click)="limpiarHistorial()" [disabled]="historial.length === 0">
+        Limpiar
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-list *ngIf="historial.length > 0; else noHistorial">
+    <ion-item *ngFor="let item of historial">
+      <ion-label>
+        <h2>{{ item.expression }}</h2>
+        <p>= {{ item.result }}</p>
+      </ion-label>
+      <ion-note slot="end" color="medium">{{ item.date | date:'shortTime' }}</ion-note>
+    </ion-item>
+  </ion-list>
+  
+  <ng-template #noHistorial>
+    <div class="empty-state ion-padding ion-text-center">
+      <ion-icon name="time-outline" color="medium" style="font-size: 64px;"></ion-icon>
+      <p style="color: gray;">No hay operaciones recientes</p>
+    </div>
+  </ng-template>
+</ion-content>
